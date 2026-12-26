@@ -77,4 +77,6 @@ Route::get('/logout', function (Request $request) {
     return redirect('/');
 })->name('logout');
 
- Route::get('/api/armada', function () { return \App\Models\Armada::all(); });
+ Route::get('/api/armada', function () { 
+    return \App\Models\Armada::all(); 
+});
