@@ -16,13 +16,16 @@ Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
 
-Route::apiResource('armada', ArmadaApiController::class);
-Route::apiResource('driver', DriverApiController::class);
-Route::apiResource('paket', PaketApiController::class);
-Route::apiResource('rental', RentalApiController::class);
-Route::apiResource('jenis-layanan', JenisLayananApiController::class);
-Route::apiResource('mitra-perawatan', MitraPerawatanApiController::class);
-Route::apiResource('lokasi', LokasiApiController::class);
-Route::apiResource('kontak', KontakApiController::class);
-Route::apiResource('users', UserApiController::class);
+Route::name('api.')->group(function () {
+    Route::apiResource('armada', ArmadaApiController::class);
+    Route::apiResource('driver', DriverApiController::class);
+    Route::apiResource('paket', PaketApiController::class);
+    Route::apiResource('rental', RentalApiController::class);
+    Route::apiResource('jenis-layanan', JenisLayananApiController::class);
+    Route::apiResource('mitra-perawatan', MitraPerawatanApiController::class);
+    Route::apiResource('lokasi', LokasiApiController::class);
+    Route::apiResource('kontak', KontakApiController::class);
+    Route::apiResource('users', UserApiController::class);
+});
+
 Route::post('login', [UserApiController::class, 'login']);
